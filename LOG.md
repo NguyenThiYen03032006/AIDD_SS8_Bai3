@@ -35,10 +35,10 @@ Phần này Nam đã ghi trong lúc hỏi đáp với agent (bản minh họa do
 
 ## 3. Duyệt spec
 
-- Tên tệp spec: ...
-- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): ...
-- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): ...
-- `node check.mjs spec <tệp spec>` sau khi sửa: ...
+- Tên tệp spec: `docs/specs/task-search-filter.md`
+- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): chạy `node ../check.mjs spec docs/specs/task-search-filter.md` đạt 6/7 mục; chưa đạt mục tiêu chí có kết quả cụ thể (tiêu chí 7 `assignee_id=3` chỉ ghi "ra đúng các việc của Hà", thiếu mã việc cụ thể) và mới có 6/7 loại trường hợp biên (thiếu khoảng trắng thừa).
+- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): agent tự đối chiếu `requester-notes.md`, `LOG.md` mục 2 và `data/tasks.json` rồi sửa trực tiếp `docs/specs/task-search-filter.md`: (1) sửa tiêu chí `assignee_id=3` thành HTTP 200, việc #1, #5; (2) sửa quy tắc lọc theo hạn bỏ việc chưa đặt hạn (`due_date: null`) theo lời chị Linh, sửa expected results của `due_from=2026-12-10&due_to=2026-12-14` thành việc #2, #3, #5 (bỏ #4) và `due_to=2026-12-31` thành việc #1, #2, #3, #5, #6 (bỏ #4), bổ sung tiêu chí `due_from=2026-12-13` (việc #3, #5, #6) và `assignee_id=1&due_from=2026-12-10&due_to=2026-12-14` (`[]`); (3) sửa quy tắc tham số lạ (không hỗ trợ, gõ nhầm tên) trả HTTP 400 mã `INVALID_QUERY` theo lời Hà (`?assignee=3` → HTTP 400 `INVALID_QUERY`) thay vì bỏ qua; (4) bổ sung tiêu chí khoảng trắng thừa ở đầu, cuối và giữa hai chữ (`?q=%20%20dang%20%20%20nhap%20%20` → việc #1, #5) để đủ 7/7 loại trường hợp biên; (5) cập nhật mục "Cách tìm và lọc đã chốt" và "Ngoài phạm vi" khớp `LOG.md` mục 2, ghi đúng nguồn gốc từng yêu cầu giữa lời Hà, lời chị Linh, đề xuất của agent mà Nam đồng ý và quyết định của Nam, đồng thời cập nhật trạng thái spec thành `đã duyệt`.
+- `node check.mjs spec <tệp spec>` sau khi sửa: chạy `node ../check.mjs spec docs/specs/task-search-filter.md` đạt 7/7 mục, đủ 7/7 loại trường hợp biên (21 tiêu chí, 5 dòng Ngoài phạm vi).
 
 ## 4. Lập plan
 
